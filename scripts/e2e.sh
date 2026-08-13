@@ -180,26 +180,26 @@ curl -s -m 5 "$BASE/me/api-keys" -H "$H" | J 'import sys,json; d=json.load(sys.s
 check "全キー削除後の一覧は空" "keys remain"
 
 echo "== [2] チケットテンプレート (バージョン管理) =="
-TID=$(curl -s -m 5 -X POST "$BASE/templates" -H "$H" -H "$CT" -d '{"name":"検証チケット(新規)","title":"検証: {{製品名}}","body":"## 検証内容\n- 状況:\n- 希望対応日:\n","tags":["標準"]}' | J 'import sys,json; d=json.load(sys.stdin); print(d.get("data",{}).get("id",0))')
+TID=$(curl -s -m 5 -X POST "$BASE/templates" -H "$H" -H "$CT" -d '{"name":"問い合わせ(新規)","title":"問い合わせ: {{件名}}","body":"## お問い合わせ内容\n- 状況:\n- 希望対応日:\n","tags":["標準"]}' | J 'import sys,json; d=json.load(sys.stdin); print(d.get("data",{}).get("id",0))')
 [ "$TID" != "0" ] && [ -n "$TID" ]; check "テンプレート作成" "id=$TID"
-curl -s -m 5 -X POST "$BASE/templates" -H "$H" -H "$CT" -d '{"name":"検証チケット(新規)"}' > /dev/null
-curl -s -m 5 "$BASE/templates" -H "$H" | J "import sys,json; d=json.load(sys.stdin)['data']; exit(0 if any(t['id']==$TID and t['name']=='検証チケット(新規)' and t['version']==1 for t in d) else 1)"
+curl -s -m 5 -X POST "$BASE/templates" -H "$H" -H "$CT" -d '{"name":"問い合わせ(新規)"}' > /dev/null
+curl -s -m 5 "$BASE/templates" -H "$H" | J "import sys,json; d=json.load(sys.stdin)['data']; exit(0 if any(t['id']==$TID and t['name']=='問い合わせ(新規)' and t['version']==1 for t in d) else 1)"
 check "テンプレート一覧 (初回は version 1)" "not found / version!=1"
-curl -s -m 5 -X PATCH "$BASE/templates/$TID" -H "$H" -H "$CT" -d '{"name":"検証チケット(新規・改)","title":"","body":"改訂本文","tags":["標準","改訂"]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["name"]=="検証チケット(新規・改)" and d["tags"]==["標準","改訂"] and d["version"]==2 else 1)'
+curl -s -m 5 -X PATCH "$BASE/templates/$TID" -H "$H" -H "$CT" -d '{"name":"問い合わせ(新規・改)","title":"","body":"改訂本文","tags":["標準","改訂"]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["name"]=="問い合わせ(新規・改)" and d["tags"]==["標準","改訂"] and d["version"]==2 else 1)'
 check "テンプレート編集 (version 2 にインクリメント)" "version!=2"
-curl -s -m 5 "$BASE/templates/$TID/versions" -H "$H" | J "import sys,json; d=json.load(sys.stdin)['data']; exit(0 if any(v['version']==1 and v['name']=='検証チケット(新規)' for v in d) else 1)"
+curl -s -m 5 "$BASE/templates/$TID/versions" -H "$H" | J "import sys,json; d=json.load(sys.stdin)['data']; exit(0 if any(v['version']==1 and v['name']=='問い合わせ(新規)' for v in d) else 1)"
 check "バージョン履歴 (旧版スナップショット保存)" "v1 snapshot missing"
 
 echo "== [3] チケット追加・編集 =="
 curl -s -m 5 -X POST "$BASE/tickets" -H "$H" -H "$CT" -d '{"title":"   ","customer":"X社"}' | J 'import sys,json; d=json.load(sys.stdin); exit(0 if not d["success"] else 1)'
 check "空件名(空白のみ)は拒否" "accepted"
-TICKET_ID=$(curl -s -m 5 -X POST "$BASE/tickets" -H "$H" -H "$CT" -d "{\"title\":\"E2E検証チケット\",\"customer\":\"テスト工業\",\"source\":\"メール\",\"status\":\"new\",\"priority\":\"high\",\"deadline\":\"2026-12-31\",\"tags\":[\"e2e\",\"検証\"],\"description\":\"## 内容\\n- テスト\",\"stakeholderIds\":[1],\"templateId\":$TID,\"templateVersion\":2}" | J 'import sys,json; d=json.load(sys.stdin)["data"]; print(d["id"])')
+TICKET_ID=$(curl -s -m 5 -X POST "$BASE/tickets" -H "$H" -H "$CT" -d "{\"title\":\"E2Eテスト問い合わせ\",\"customer\":\"株式会社テスト\",\"source\":\"メール\",\"status\":\"new\",\"priority\":\"high\",\"deadline\":\"2026-12-31\",\"tags\":[\"e2e\",\"請求\"],\"description\":\"## 内容\\n- テスト\",\"stakeholderIds\":[1],\"templateId\":$TID,\"templateVersion\":2}" | J 'import sys,json; d=json.load(sys.stdin)["data"]; print(d["id"])')
 [ -n "$TICKET_ID" ]; check "チケット作成 (テンプレート v2 を指定)" "id=$TICKET_ID"
 
-curl -s -m 5 "$BASE/tickets/$TICKET_ID" -H "$H" | J "import sys,json; d=json.load(sys.stdin)['data']; t=d['ticket']; tm=d['template']; exit(0 if t['templateId']==$TID and t['templateVersion']==2 and tm and tm['id']==$TID and tm['version']==2 and tm['name']=='検証チケット(新規・改)' else 1)"
+curl -s -m 5 "$BASE/tickets/$TICKET_ID" -H "$H" | J "import sys,json; d=json.load(sys.stdin)['data']; t=d['ticket']; tm=d['template']; exit(0 if t['templateId']==$TID and t['templateVersion']==2 and tm and tm['id']==$TID and tm['version']==2 and tm['name']=='問い合わせ(新規・改)' else 1)"
 check "チケット詳細 (使用テンプレート v2 が記録される)" "template info mismatch"
 
-curl -s -m 5 -X PATCH "$BASE/tickets/$TICKET_ID" -H "$H" -H "$CT" -d '{"title":"E2E検証チケット(更新)","customer":"テスト工業","source":"電話","status":"in_progress","priority":"urgent","deadline":"2026-12-31","assigneeId":1,"tags":["e2e"],"description":"検証中","stakeholderIds":[1]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["status"]=="in_progress" and d["priority"]=="urgent" and d["tags"]==["e2e"] and d["templateId"]=='$TID' and d["templateVersion"]==2 else 1)'
+curl -s -m 5 -X PATCH "$BASE/tickets/$TICKET_ID" -H "$H" -H "$CT" -d '{"title":"E2Eテスト問い合わせ(更新)","customer":"株式会社テスト","source":"電話","status":"in_progress","priority":"urgent","deadline":"2026-12-31","assigneeId":1,"tags":["e2e"],"description":"対応中","stakeholderIds":[1]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["status"]=="in_progress" and d["priority"]=="urgent" and d["tags"]==["e2e"] and d["templateId"]=='$TID' and d["templateVersion"]==2 else 1)'
 check "チケット編集 (テンプレート参照は保持)" "template ref lost"
 
 echo "== [3.5] テンプレート削除後も参照が残る =="
@@ -212,7 +212,7 @@ check "削除後もチケットにテンプレート参照が残る" "template r
 N=$(curl -s -m 5 "$BASE/tickets/$TICKET_ID/history" -H "$H" | J 'import sys,json; print(len(json.load(sys.stdin)["data"]))')
 [ "$N" -ge 2 ]; check "変更履歴の記録 (${N}件)" "rows=$N"
 
-curl -s -m 5 -X POST "$BASE/tickets/$TICKET_ID/comments" -H "$H" -H "$CT" -d '{"body":"企業に確認中"}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["author"]["displayName"]=="管理者" else 1)'
+curl -s -m 5 -X POST "$BASE/tickets/$TICKET_ID/comments" -H "$H" -H "$CT" -d '{"body":"顧客に確認中"}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["author"]["displayName"]=="管理者" else 1)'
 check "コメント追加" "unexpected response"
 
 echo "== [4] タイマー =="
@@ -248,9 +248,9 @@ curl -s -m 5 -X POST "$BASE/tickets/$TICKET_ID/history/$HID/apply" -H "$H" | J '
 check "履歴復元 (new に戻る)" "status != new"
 
 echo "== [7] ナレッジ =="
-KID=$(curl -s -m 5 -X POST "$BASE/knowledge" -H "$H" -H "$CT" -d '{"title":"動作確認手順","body":"この記事はE2Eテスト用です。動作確認手順。","tags":["e2e"]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; print(d["id"])')
+KID=$(curl -s -m 5 -X POST "$BASE/knowledge" -H "$H" -H "$CT" -d '{"title":"請求書の再発行手順","body":"この記事はE2Eテスト用です。請求書の再発行手順。","tags":["e2e"]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; print(d["id"])')
 [ -n "$KID" ]; check "ナレッジ作成" "id=$KID"
-curl -s -m 5 "$BASE/knowledge/$KID" -H "$H" | J 'import sys,json; d=json.load(sys.stdin)["data"]["article"]; exit(0 if d["title"]=="動作確認手順" else 1)'
+curl -s -m 5 "$BASE/knowledge/$KID" -H "$H" | J 'import sys,json; d=json.load(sys.stdin)["data"]["article"]; exit(0 if d["title"]=="請求書の再発行手順" else 1)'
 check "ナレッジ詳細" "unexpected response"
 
 SEARCH_ENABLED="unknown"
@@ -267,12 +267,12 @@ done
 SEARCH_ENABLED=$(curl -s -m 10 -X POST "$BASE/knowledge/search" -H "$H" -H "$CT" -d '{"q":"E2Eナレッジ","limit":5}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; print(d["enabled"])' 2>/dev/null || echo "unknown")
 if [ "$SEARCH_ENABLED" = "True" ]; then
   # 1文字誤字 (行→キ) でもタイトルへヒットすることを確認
-  curl -s -m 10 -X POST "$BASE/knowledge/search" -H "$H" -H "$CT" -d '{"q":"動キ確認手順","limit":5}' | J "import sys,json; d=json.load(sys.stdin)['data']; exit(0 if d['enabled'] and any(h['id']==$KID for h in d['hits']) else 1)"
+  curl -s -m 10 -X POST "$BASE/knowledge/search" -H "$H" -H "$CT" -d '{"q":"請求書の再発キ手順","limit":5}' | J "import sys,json; d=json.load(sys.stdin)['data']; exit(0 if d['enabled'] and any(h['id']==$KID for h in d['hits']) else 1)"
   check "曖昧検索 (誤字でもヒット)" "no hits"
 else
   echo "  skip: 曖昧検索 (meilisearch 未接続, enabled=$SEARCH_ENABLED)"
 fi
-curl -s -m 5 -X PATCH "$BASE/knowledge/$KID" -H "$H" -H "$CT" -d '{"title":"動作確認手順(更新)","body":"更新済み本文","tags":["e2e"]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["title"]=="動作確認手順(更新)" else 1)'
+curl -s -m 5 -X PATCH "$BASE/knowledge/$KID" -H "$H" -H "$CT" -d '{"title":"請求書の再発行手順(更新)","body":"更新済み本文","tags":["e2e"]}' | J 'import sys,json; d=json.load(sys.stdin)["data"]; exit(0 if d["title"]=="請求書の再発行手順(更新)" else 1)'
 check "ナレッジ編集" "unexpected response"
 curl -s -m 5 -X DELETE "$BASE/knowledge/$KID" -H "$H" > /dev/null
 curl -s -m 5 -o /dev/null -w "%{http_code}" "$BASE/knowledge/$KID" -H "$H" | grep -q 404

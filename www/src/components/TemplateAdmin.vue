@@ -62,13 +62,13 @@
         <div class="form-row">
           <div>
             <label>テンプレート名 *</label>
-            <input v-model="editor.name" type="text" placeholder="例: 検証チケット(新規)" />
+            <input v-model="editor.name" type="text" placeholder="例: 問い合わせ(新規)" />
           </div>
         </div>
         <div class="form-row">
           <div>
             <label>デフォルトの件名 (省略可)</label>
-            <input v-model="editor.title" type="text" placeholder="例: 借受製品の初期確認" />
+            <input v-model="editor.title" type="text" placeholder="例: 請求についてのお問い合わせ" />
           </div>
           <div>
             <label>タグ (カンマ区切り)</label>

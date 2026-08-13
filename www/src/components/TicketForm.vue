@@ -20,11 +20,11 @@
         </div>
         <div class="form-row">
           <div>
-            <label>借受企業</label>
-            <input v-model="form.customer" type="text" placeholder="企業名 / 担当者" />
+            <label>問い合わせ元</label>
+            <input v-model="form.customer" type="text" placeholder="会社名 / 担当者" />
           </div>
           <div>
-            <label>受付経路</label>
+            <label>経路</label>
             <select v-model="form.source">
               <option value="">選択なし</option>
               <option v-for="s in SOURCES" :key="s" :value="s">{{ s }}</option>
@@ -45,7 +45,7 @@
             </select>
           </div>
           <div>
-            <label>返却期限</label>
+            <label>期限</label>
             <input v-model="form.deadline" type="date" />
           </div>
           <div>

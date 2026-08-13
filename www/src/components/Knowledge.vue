@@ -199,11 +199,11 @@ const parsed = ref(null)
 const showExample = ref(false)
 
 const PASTE_EXAMPLE = `---
-title: 借受製品の動作確認手順
-tags: 検証, 初期確認
+title: 請求書の再発行手順
+tags: 請求, FAQ
 ---
 
-借受時に電源投入、起動、基本機能の動作を確認し、結果を記録する。`
+請求書の再発行は基幹システムから行う。発行後は顧客へメールで送付する。`
 
 function openPaste(initialText) {
   pasteText.value = typeof initialText === 'string' ? initialText : ''

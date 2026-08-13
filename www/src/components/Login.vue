@@ -1,6 +1,6 @@
 <template>
   <div class="login card">
-    <h1>Visha <span class="sub">製品検証チケット管理</span></h1>
+    <h1>Visha <span class="sub">問い合わせ管理</span></h1>
     <form @submit.prevent="submit">
       <div class="form-row">
         <div>

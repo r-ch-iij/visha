@@ -7,11 +7,11 @@
     <div class="stats">
       <div class="card stat">
         <div class="stat-num">{{ myOpen.length }}</div>
-        <div class="stat-label">自分の検証中チケット</div>
+        <div class="stat-label">自分の対応中チケット</div>
       </div>
       <div class="card stat">
         <div class="stat-num">{{ overdue.length }}</div>
-        <div class="stat-label">返却期限切れチケット</div>
+        <div class="stat-label">期限切れチケット</div>
       </div>
       <div class="card stat">
         <div class="stat-num">{{ fmtDuration(todaySeconds) }}</div>
@@ -49,7 +49,7 @@
       </div>
 
       <div class="card section">
-        <h2>返却期限切れ・返却期限間近</h2>
+        <h2>期限切れ・期限間近</h2>
         <ul class="ticket-list">
           <li v-for="t in overdue" :key="t.id">
             <RouterLink :to="`/tickets/${t.id}`">
@@ -60,7 +60,7 @@
             </RouterLink>
           </li>
         </ul>
-        <p v-if="!overdue.length" class="muted">返却期限切れチケットはありません</p>
+        <p v-if="!overdue.length" class="muted">期限切れチケットはありません</p>
       </div>
 
       <div class="card section">
