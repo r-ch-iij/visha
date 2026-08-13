@@ -1,0 +1,18 @@
+# VCS
+.git
+.gitignore
+
+# データ・バイナリ (コンテナ内で生成/ビルドする)
+data/
+bin/
+*.db
+*.duckdb
+
+# フロントエンドの依存・成果物 (Dockerfile内でビルド)
+www/node_modules/
+www/dist/
+package-lock.json
+
+# ログ・一時ファイル
+*.log
+*.tmp

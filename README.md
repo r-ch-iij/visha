@@ -4,6 +4,17 @@
 
 ## クイックスタート
 
+### Docker (推奨)
+
+```bash
+docker compose up -d --build
+# → http://localhost:31204
+```
+
+詳細は [Dockerでの起動](docs/how-to/docker.md)。
+
+### ホスト直接起動
+
 ```bash
 scripts/install-meilisearch.sh   # ナレッジ検索用 (省略可)
 scripts/start.sh                 # 起動 → http://localhost:31204

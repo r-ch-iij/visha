@@ -70,11 +70,13 @@ func main() {
 	cfg.StaticDir = absPath(root, cfg.StaticDir)
 	module.SetIconDir(absPath(root, "data/icons"))
 
+	// 実行時に必要なディレクトリを起動時に作成する
+	// (DB: data/ 既定、アイコン: data/icons/)
 	if err := os.MkdirAll(filepath.Dir(cfg.DBPath), 0o755); err != nil {
 		log.Fatalf("cannot create data dir: %v", err)
 	}
-	if err := os.MkdirAll(filepath.Join(root, "data"), 0o755); err != nil {
-		log.Fatalf("cannot create data dir: %v", err)
+	if err := os.MkdirAll(filepath.Join(root, "data", "icons"), 0o755); err != nil {
+		log.Fatalf("cannot create icons dir: %v", err)
 	}
 
 	db, err := repository.Open(cfg)
