@@ -1,0 +1,17 @@
+# --- Go ---
+bin/
+*.exe
+
+# --- データ ---
+data/
+*.db
+*.db-*
+
+# --- Node ---
+node_modules/
+www/dist/
+package-lock.json
+
+# --- 環境 ---
+.env
+config.go
