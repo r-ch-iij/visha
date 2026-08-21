@@ -3,20 +3,13 @@ services:
     build: .
     image: visha:latest
     container_name: visha
+    env_file:
+      - .env
+      - docker.env
+    user: "${APP_UID}:${APP_GID}"
     ports:
-      - "31204:31204"
-    environment:
-      VISHA_HOME: /app
-      PORT: "31204"
-      DB_PATH: data/ticket.db
-      STATIC_DIR: www/dist
-      MEILI_HOST: http://meilisearch:7700
-      # 本番運用時は必ず設定すること (docker compose --env-file .env など)
-      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-devmasterkey}
-      JWT_SECRET: ${JWT_SECRET:-change-me-in-prod}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      - "${PORT}:${PORT}"
     volumes:
-      # 主DB (SQLite)・アイコン・分析レプリカ (DuckDB) をホストの ./data に永続化
       - ./data:/app/data
     depends_on:
       - meilisearch
@@ -26,8 +19,8 @@ services:
     image: getmeili/meilisearch:v1.53.0
     container_name: visha-meilisearch
     environment:
-      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-devmasterkey}
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_DB_PATH: /meili_data
     volumes:
       - ./data/meili:/meili_data
-    command: ["--db-path", "/meili_data"]
     restart: unless-stopped

@@ -8,18 +8,40 @@
 
 ## クイックスタート
 
-### Docker (推奨)
+### Docker Compose (推奨)
+
+アプリ本体と Meilisearch がまとめて立ち上がる。
+
+設定値は `.env` にしか置いていないので、まずこれを作る (無いと compose はエラーになる)。
 
 ```bash
+cp .env.example .env
+```
+
+`.env` を開いて次を設定する。
+
+- `JWT_SECRET` — 本番では必ず設定 (`head -c 32 /dev/urandom | base64` で生成)
+- `APP_UID` / `APP_GID` — `id -u` / `id -g` の値。ホストの `./data` に書き込むために必要
+
+あとは起動するだけ。
+
+```bash
+mkdir -p data/meili          # 先に自分の権限で作る (root所有で作られるのを防ぐ)
 docker compose up -d --build
 # → http://localhost:31204
 ```
 
-詳細は [Dockerでの起動](docs/how-to/docker.md)。
+```bash
+docker compose logs -f visha   # ログ
+docker compose down            # 停止 (データは ./data に残る)
+```
+
+詳細・トラブルシューティングは [Dockerでの起動](docs/how-to/docker.md)。
 
 ### ホスト直接起動
 
 ```bash
+cp .env.example .env             # 設定 (省略可)
 scripts/install-meilisearch.sh   # ナレッジ検索用 (省略可)
 scripts/start.sh                 # 起動 → http://localhost:31204
 ```
