@@ -4,6 +4,16 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+if [ -f .env ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in ''|'#'*) continue ;; esac
+    case "$line" in *=*) ;; *) continue ;; esac
+    key="${line%%=*}"
+    [ -n "${!key:-}" ] && continue
+    export "$key=${line#*=}"
+  done < .env
+fi
+
 export MEILI_MASTER_KEY="${MEILI_MASTER_KEY:-devmasterkey}"
 export JWT_SECRET="${JWT_SECRET:-$(head -c 32 /dev/urandom | base64)}"
 export PORT="${PORT:-31204}"
