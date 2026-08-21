@@ -1,9 +1,9 @@
 export const STATUSES = [
   { key: 'new', label: '新規受付' },
-  { key: 'in_progress', label: '検証中' },
-  { key: 'waiting', label: '回答待ち' },
-  { key: 'resolved', label: '検証完了' },
-  { key: 'closed', label: 'クローズ' },
+  { key: 'in_progress', label: '対応中' },
+  { key: 'waiting', label: '返答待ち' },
+  { key: 'resolved', label: '解決済み' },
+  { key: 'closed', label: '完了' },
   { key: 'invalid', label: '無効' },
 ]
 
@@ -18,7 +18,7 @@ export const PRIORITIES = [
 
 export const PRIORITY_MAP = Object.fromEntries(PRIORITIES.map((p) => [p.key, p]))
 
-export const SOURCES = ['企業から直接依頼', '学内窓口', '勅諭', 'メール', 'その他']
+export const SOURCES = ['電話', 'メール', '営業経由', 'Web問い合わせ', 'その他']
 
 export function fmtDateTime(iso) {
   if (!iso) return ''

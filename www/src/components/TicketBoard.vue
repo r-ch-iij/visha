@@ -11,7 +11,7 @@
         <button :class="{ active: viewMode === 'active' }" @click="setView('active')">完了以外</button>
         <button :class="{ active: viewMode === 'done' }" @click="setView('done')">完了のみ</button>
       </div>
-      <input v-model="filters.q" type="search" placeholder="件名・企業・内容で検索" @keyup.enter="load()" />
+      <input v-model="filters.q" type="search" placeholder="件名・顧客・内容で検索" @keyup.enter="load()" />
       <select v-model="filters.priority" @change="load()">
         <option value="">すべての優先度</option>
         <option v-for="p in PRIORITIES" :key="p.key" :value="p.key">{{ p.label }}</option>

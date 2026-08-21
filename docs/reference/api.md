@@ -1,8 +1,8 @@
 # APIリファレンス
 
-ベースURLは `/api` である。
-認証はリクエストヘッダ `X-Access-Token: <JWT>` で行う (ログインで取得)。
-OpenAPIみたいな洒落たものはない。
+ベースURLは `/api` である。  
+認証はリクエストヘッダ `X-Access-Token: <JWT>` で行う (ログインで取得)。  
+OpenAPIみたいな洒落たものはない。  
 
 ## 認証
 
@@ -36,7 +36,7 @@ OpenAPIみたいな洒落たものはない。
 | POST | `/api/tickets/:id/comments` | コメント追加 |
 | DELETE | `/api/comments/:commentId` | コメント削除 (本人または管理者) |
 
-`status` の特別値: `done` (クローズと無効) / `active` (クローズ以外)
+`status` の特別値: `done` (完了と無効) / `active` (完了以外)
 
 ## タイマー
 
@@ -54,7 +54,7 @@ OpenAPIみたいな洒落たものはない。
 
 | メソッド | パス | 説明 |
 |---|---|---|
-| GET | `/api/dashboard` | 担当中、返却期限切れ、ステータス別件数、本日の対応時間、実行中タイマー |
+| GET | `/api/dashboard` | 担当中、期限切れ、ステータス別件数、本日の対応時間、実行中タイマー |
 
 ## ナレッジ
 

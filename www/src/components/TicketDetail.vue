@@ -130,13 +130,13 @@
         <div class="card section">
           <h2>情報</h2>
           <dl class="info">
-            <dt>借受企業</dt>
+            <dt>問い合わせ元</dt>
             <dd>{{ ticket.customer || '-' }}</dd>
-            <dt>受付経路</dt>
+            <dt>経路</dt>
             <dd>{{ ticket.source || '-' }}</dd>
             <dt>優先度</dt>
             <dd><span class="badge" :class="'badge-priority-' + ticket.priority">{{ PRIORITY_MAP[ticket.priority]?.label }}</span></dd>
-            <dt>返却期限</dt>
+            <dt>期限</dt>
             <dd><span class="deadline" :class="deadlineClass(ticket.deadline)">{{ ticket.deadline || '-' }}</span></dd>
             <dt>担当者</dt>
             <dd>
@@ -303,9 +303,9 @@ function buildKnowledgeMarkdown() {
   lines.push('## 基本情報')
   lines.push(`- ステータス: ${STATUS_MAP[t.status]?.label || t.status}`)
   lines.push(`- 優先度: ${PRIORITY_MAP[t.priority]?.label || t.priority}`)
-  lines.push(`- 借受企業: ${t.customer || '-'}`)
-  lines.push(`- 受付経路: ${t.source || '-'}`)
-  lines.push(`- 返却期限: ${t.deadline || '-'}`)
+  lines.push(`- 問い合わせ元: ${t.customer || '-'}`)
+  lines.push(`- 経路: ${t.source || '-'}`)
+  lines.push(`- 期限: ${t.deadline || '-'}`)
   lines.push(`- 担当者: ${t.assignee?.displayName || '-'}`)
   lines.push(`- 関係者: ${(t.stakeholders || []).map((s) => s.displayName).join(', ') || '-'}`)
   lines.push(`- 作成者: ${t.creator?.displayName || '-'}`)

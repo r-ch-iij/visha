@@ -6,7 +6,7 @@
     </div>
 
     <div class="card filters">
-      <input v-model="filters.q" type="search" placeholder="件名・企業・内容で検索" @keyup.enter="load(1)" />
+      <input v-model="filters.q" type="search" placeholder="件名・顧客・内容で検索" @keyup.enter="load(1)" />
       <select v-model="filters.status" @change="load(1)">
         <option value="">すべてのステータス</option>
         <option v-for="s in STATUSES" :key="s.key" :value="s.key">{{ s.label }}</option>
@@ -29,11 +29,11 @@
           <tr>
             <th>ID</th>
             <th>件名</th>
-            <th>借受企業</th>
+            <th>問い合わせ元</th>
             <th>ステータス</th>
             <th>優先度</th>
             <th>担当者</th>
-            <th>返却期限</th>
+            <th>期限</th>
             <th>更新</th>
           </tr>
         </thead>
